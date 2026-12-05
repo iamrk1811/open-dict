@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-dict"
+version = "0.1.0"
+description = "A lightweight, reusable, fully local speech-to-text library."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+# Local Whisper engine (models are downloaded once, then run fully offline).
+whisper = ["faster-whisper>=1.0", "av<17"]  # av 17+ breaks faster-whisper (metadata_errors)
+# Live dictation: streaming engine + microphone capture.
+live = ["sherpa-onnx>=1.10", "sounddevice>=0.4", "numpy>=1.24"]
+dev = ["pytest>=8", "numpy>=1.24"]
+
+[project.scripts]
+open-dict = "open_dict.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/open_dict"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
